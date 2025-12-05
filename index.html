@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WARUNG LESEHAN SATE & BAKSO MBAK RETNO</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: #fff6e0;
+        color: #333;
+    }
+
+    header {
+        background: linear-gradient(45deg, red, orange, yellow);
+        padding: 60px 20px;
+        text-align: center;
+        color: white;
+    }
+
+    header h1 {
+        font-size: 38px;
+        margin: 0;
+        font-weight: 700;
+    }
+
+    header p {
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+    .btn-order {
+        background: #b30000;
+        color: white;
+        padding: 12px 25px;
+        display: inline-block;
+        margin-top: 20px;
+        border-radius: 8px;
+        font-size: 18px;
+        text-decoration: none;
+    }
+
+    section {
+        padding: 40px 20px;
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #b30000;
+    }
+
+    /* MENU CARD */
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .menu-item {
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        text-align: center;
+    }
+
+    .menu-item img {
+        width: 100%;
+        border-radius: 10px;
+        height: 170px;
+        object-fit: cover;
+        background: #ddd;
+    }
+
+    .menu-item h3 {
+        margin: 10px 0 5px;
+    }
+
+    .menu-item p {
+        margin: 5px 0;
+        font-weight: 600;
+    }
+
+    .qty-control {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .qty-control button {
+        padding: 5px 10px;
+        border: none;
+        background: #b30000;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    /* CART */
+    #cart-box {
+        background: #fff3d6;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    footer {
+        background: #662400;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+    }
+
+    .wa-btn {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: green;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 50px;
+        font-size: 18px;
+        text-decoration: none;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    }
+</style>
+</head>
+
+<body>
+
+<!-- HERO SECTION -->
+<header>
+    <h1>WARUNG LESEHAN SATE & BAKSO MBAK RETNO</h1>
+    <p>Enak, Gurih, dan 100% Halal</p>
+
+    <!-- LINK FOTO HERO (Isi di bagian background CSS jika ingin dipasang) -->
+    <!-- GANTI_LINK_GAMBAR_HERO -->
+
+    <a class="btn-order" href="https://wa.me/6285895088229" target="_blank">
+        Order Sekarang
+    </a>
+</header>
+
+<!-- KEUNGGULAN -->
+<section class="features-section">
+  <div class="container features">
+
+    <div class="feature">
+      <h3>Bisa Pesan Online</h3>
+      <p>Pesan langsung lewat WhatsApp, cepat &amp; mudah.</p>
+    </div>
+
+    <div class="feature">
+      <h3>Dijamin Kehalalannya</h3>
+      <p>Semua bahan terjamin halal dan aman untuk keluarga.</p>
+    </div>
+
+    <div class="feature">
+      <h3>Buka 24 Jam</h3>
+      <p>Selama bukan hari libur — siap melayani kapan saja.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- MENU MAKANAN -->
+<section id="menu-makanan">
+    <h2>Menu Makanan</h2>
+
+    <div class="menu-grid">
+
+        <!-- Sate Kelinci + Lontong -->
+        <div class="menu-item">
+            <img src="img/klinci+ltg.jpeg">
+            <h3>Sate Kelinci + Lontong</h3>
+            <p>Rp 20.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Sate Kelinci + Lontong',20000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Sate Ayam + Lontong -->
+        <div class="menu-item">
+            <img src="img/ayam + ltg.jpeg">
+            <h3>Sate Ayam + Lontong</h3>
+            <p>Rp 17.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Sate Ayam + Lontong',17000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Sate Kelinci -->
+        <div class="menu-item">
+            <img src="img/klinci.avif">
+            <h3>Sate Kelinci</h3>
+            <p>Rp 15.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Sate Kelinci',15000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Sate Ayam -->
+        <div class="menu-item">
+            <img src="img/ayam.jpg">
+            <h3>Sate Ayam</h3>
+            <p>Rp 12.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Sate Ayam',12000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Bakso -->
+        <div class="menu-item">
+            <img src="img/bakso.jpg">
+            <h3>Bakso</h3>
+            <p>Rp 15.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Bakso',15000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Mie Rebus -->
+        <div class="menu-item">
+            <img src="img/Mie-Rebus-Mercon-1.jpg">
+            <h3>Mie Rebus</h3>
+            <p>Rp 15.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Mie Rebus',15000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Mie Goreng -->
+        <div class="menu-item">
+            <img src="img/mi goreng.jpg">
+            <h3>Mie Goreng</h3>
+            <p>Rp 15.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Mie Goreng',15000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Popmie -->
+        <div class="menu-item">
+            <img src="img/popmi.webp">
+            <h3>Popmie</h3>
+            <p>Rp 12.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Popmie',12000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Nasi -->
+        <div class="menu-item">
+            <img src="img/nsi.png">
+            <h3>Nasi</h3>
+            <p>Rp 5.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Nasi',5000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Lontong -->
+        <div class="menu-item">
+            <img src="img/ltg.jpg">
+            <h3>Lontong</h3>
+            <p>Rp 5.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Lontong',5000)">Tambah</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- MENU MINUMAN -->
+<section id="menu-minuman">
+    <h2>Menu Minuman</h2>
+
+    <div class="menu-grid">
+
+        <!-- Joshua -->
+        <div class="menu-item">
+            <img src="img/Es-Joshua-Extra-Joss-Susu-0-6745ed839aef177c.jpg">
+            <h3>Joshua</h3>
+            <p>Rp 8.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Joshua',8000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Soda Gembira -->
+        <div class="menu-item">
+            <img src="img/Cara-Membuat-Es-Soda-Gembira_41_20180228172400.jpg">
+            <h3>Soda Gembira</h3>
+            <p>Rp 10.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Soda Gembira',10000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Cappucino -->
+        <div class="menu-item">
+            <img src="img/capp.jfif">
+            <h3>Cappucino</h3>
+            <p>Rp 10.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Cappucino',10000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Jahe -->
+        <div class="menu-item">
+            <img src="img/jahe.png">
+            <h3>Jahe</h3>
+            <p>Rp 6.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Jahe',6000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Es Teh -->
+        <div class="menu-item">
+            <img src="img/es-teh-manis-foto-resep-utama.jpg">
+            <h3>Es Teh</h3>
+            <p>Rp 5.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Es Teh',5000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Es Jeruk -->
+        <div class="menu-item">
+            <img src="img/es jeruk.webp">
+            <h3>Es Jeruk</h3>
+            <p>Rp 7.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Es Jeruk',7000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Kopi Hitam -->
+        <div class="menu-item">
+            <img src="img/kopi-hitam.webp">
+            <h3>Kopi Hitam</h3>
+            <p>Rp 6.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Kopi Hitam',6000)">Tambah</button>
+            </div>
+        </div>
+
+        <!-- Kopi Sachet -->
+        <div class="menu-item">
+            <img src="img/sac.webp">
+            <h3>Kopi Sachet</h3>
+            <p>Rp 5.000</p>
+            <div class="qty-control">
+                <button onclick="addToCart('Kopi Sachet',5000)">Tambah</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CART -->
+<section id="cart">
+    <h2>Keranjang Belanja</h2>
+    <div id="cart-box"></div>
+</section>
+
+<!-- MAP -->
+<!-- Location & Owner Section -->
+<section class="location container">
+  <h2 class="section-title">Lokasi</h2>
+
+  <div class="location-wrapper">
+
+    <!-- GOOGLE MAPS -->
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3954.0679412573686!2d111.21490737501809!3d-7.675845375981406!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e798fba3cf63f23%3A0x9bb1fddfc05100af!2sWarles%20Laris%20Jaya%20Mbak%20Retno!5e0!3m2!1sid!2sid!4v1764581501856!5m2!1sid!2sid"
+        width="100%"
+        height="350"
+        style="border:0; border-radius:15px;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <!-- OWNER PHOTO -->
+    <div class="owner-box">
+      <h3>Pemilik Warung</h3>
+      <img src="img/poto.jfif" alt="Foto Pemilik" class="owner-photo">
+      <p class="owner-name">Arzenal, Rizaldi, Ahmad</p>
+    </div>
+
+  </div>
+
+  <h3 class="section-sub">Jam Operasional</h3>
+  <p>Buka 24 Jam (Tutup saat hari libur)</p>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <p>WARUNG LARIS JAYA</p>
+    <p>@warung_laris_jaya</p>
+</footer>
+
+<!-- TOMBOL WA -->
+<a class="wa-btn" href="https://wa.me/6285895088229" target="_blank">Chat WA</a>
+
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || {};
+
+function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+
+function addToCart(name, price) {
+    if (!cart[name]) {
+        cart[name] = { qty: 1, price };
+    } else {
+        cart[name].qty++;
+    }
+    saveCart();
+}
+
+function renderCart() {
+    let box = document.getElementById("cart-box");
+    box.innerHTML = "";
+
+    let total = 0;
+
+    Object.keys(cart).forEach(item => {
+        let row = document.createElement("div");
+        row.innerHTML = `
+            <p><b>${item}</b> - Rp ${cart[item].price} × ${cart[item].qty}</p>
+            <button onclick="cart['${item}'].qty--; if(cart['${item}'].qty<=0) delete cart['${item}']; saveCart();">-</button>
+            <button onclick="cart['${item}'].qty++; saveCart();">+</button>
+            <hr>
+        `;
+        box.appendChild(row);
+
+        total += cart[item].qty * cart[item].price;
+    });
+
+    box.innerHTML += `<h3>Total: Rp ${total}</h3>`;
+
+    if (total > 0) {
+        box.innerHTML += `
+            <a class="btn-order" 
+                href="https://wa.me/6285895088229?text=Halo%20saya%20ingin%20pesan:%0A${encodeURIComponent(
+                    Object.keys(cart).map(i => `${i} x ${cart[i].qty}`).join("\n")
+                )}%0ATotal:%20Rp${total}">
+                Kirim Pesanan ke WA
+            </a>
+        `;
+    }
+}
+
+renderCart();
+</script>
+
+</body>
+</html>

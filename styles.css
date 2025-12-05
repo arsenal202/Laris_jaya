@@ -1,0 +1,120 @@
+:root{
+  --red: #c62828;
+  --yellow: #ffd54f;
+  --brown: #6d4c41;
+  --bg: #fff8f2;
+  --muted: #666;
+  --card-bg: #fff;
+  --max-width: 1100px;
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:var(--bg);color:#222}
+.container{width:95%;max-width:var(--max-width);margin:0 auto;padding:1rem 0}
+
+/* Header */
+.site-header{background:linear-gradient(90deg,var(--red),#b71c1c);color:white;padding:0.6rem 0;position:sticky;top:0;z-index:50}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.brand h1{margin:0;font-family:Poppins,Inter;letter-spacing:0.5px}
+.brand .tag{margin:0;font-size:0.9rem;opacity:0.95}
+.nav button{background:transparent;border:2px solid rgba(255,255,255,0.2);color:white;padding:0.4rem 0.8rem;border-radius:6px;cursor:pointer}
+
+/* HERO */
+.hero{background:linear-gradient(180deg,var(--yellow),var(--bg));padding:2.2rem 0;border-bottom:6px solid var(--brown)}
+.hero-inner{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.hero-text{flex:1;min-width:260px}
+.hero-text h2{font-family:Poppins,Inter;margin:0 0 0.4rem;font-size:1.6rem;color:var(--red)}
+.hero-tagline{margin:0 0 1rem;color:var(--muted);font-size:1rem}
+.hero-cta .btn{display:inline-block;margin-right:0.6rem;text-decoration:none;padding:0.6rem 1rem;border-radius:8px;font-weight:600}
+.btn-primary{background:var(--red);color:white;border:0}
+.btn-secondary{background:transparent;border:2px solid var(--red);color:var(--red)}
+.hero-image{flex:1;min-width:260px;display:flex;align-items:center;justify-content:center}
+.food-placeholder{width:100%;height:220px;border-radius:12px;background:linear-gradient(45deg,#ffd54f,#ffb74d);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--brown)}
+
+/* Features */
+/* SECTION KEUNGGULAN */
+.features-section {
+  background: linear-gradient(
+    135deg,
+    #ffcc4d 0%,
+    #ffdd77 35%,
+    #ff4d4d 100%
+  ); /* kuning → oranye → merah */
+  padding: 60px 0;
+  border-radius: 0 0 40px 40px;
+  margin-top: 30px;
+}
+
+.features {
+  display: flex;
+  justify-content: space-around;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.feature {
+  background: #fff;
+  padding: 20px 25px;
+  border-radius: 15px;
+  width: 260px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  text-align: center;
+  border-top: 5px solid #c24b2c; /* coklat kemerahan tema */
+}
+
+.feature h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #a73320;
+}
+
+.feature p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #333;
+}
+
+
+/* Menu grid & cards */
+.section-title{font-family:Poppins;margin:1rem 0 0.6rem;color:var(--brown)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1rem}
+.menu-item{background:var(--card-bg);padding:12px;border-radius:12px;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 18px rgba(15,15,15,0.06);text-align:center}
+.menu-img{width:100%;height:160px;background:#eee;border-radius:10px;overflow:hidden;margin-bottom:10px;display:flex;align-items:center;justify-content:center}
+.menu-img img{width:100%;height:100%;object-fit:cover}
+.menu-item h3{margin:6px 0;font-size:1.05rem}
+.price{margin:0;color:var(--muted);font-weight:600}
+.add-btn{margin-top:10px;background:var(--red);color:white;padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+
+/* Testimonials */
+.testimonials{padding:1rem 0}
+.testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.testi{background:var(--card-bg);padding:1rem;border-radius:10px;box-shadow:0 6px 14px rgba(15,15,15,0.05);margin:0}
+
+/* Map */
+.map-wrap iframe{width:100%;height:280px;border:0;border-radius:8px}
+
+/* Cart panel */
+.cart-panel{position:fixed;right:0;top:0;bottom:0;width:360px;background:#fff;padding:1rem;box-shadow:-12px 0 30px rgba(10,10,10,0.12);transform:translateX(110%);transition:transform .28s ease-in-out;z-index:100}
+.cart-panel.open{transform:translateX(0)}
+.cart-header{display:flex;justify-content:space-between;align-items:center}
+.cart-items{margin-top:1rem;max-height:55vh;overflow:auto}
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px dashed #eee}
+.qty-controls{display:flex;gap:0.5rem;align-items:center}
+.qty-controls button{width:28px;height:28px;border-radius:6px;border:1px solid #ddd;background:transparent;cursor:pointer}
+.cart-footer{position:absolute;left:0;right:0;bottom:0;padding:1rem;background:linear-gradient(180deg,rgba(255,255,255,0.9),#fff);}
+
+/* Footer */
+.site-footer{background:var(--brown);color:white;padding:1.2rem 0;margin-top:2rem}
+
+/* Responsive */
+@media (max-width:1000px){
+  .menu-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .menu-grid{grid-template-columns:1fr}
+  .hero-inner{flex-direction:column-reverse;align-items:stretch}
+  .cart-panel{width:100%}
+}
